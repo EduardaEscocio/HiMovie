@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HiMovie — Gestor de Filmes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div class="app-backdrop" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       TELA 1: LOGIN
+       ===================================================================== -->
+  <section id="login-screen" class="login-screen" aria-label="Tela de Login">
+    <div class="login-brand">
+      <img src="assets/logo.svg" alt="" class="login-brand__icon" />
+      <span class="login-brand__name">HiMovie</span>
+    </div>
+
+    <div class="login-card">
+      <div class="login-card__header">
+        <h1 class="login-card__title">Realize o Login na sua conta</h1>
+        <p class="login-card__subtitle">Digite seu e-mail e senha abaixo.</p>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="login-field">
+          <label for="login-email" class="login-field__label">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="login-input"
+            placeholder="eduarda@himovie.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="login-field">
+          <div class="login-field__top">
+            <label for="login-password" class="login-field__label">Password</label>
+            <a href="#forgot" id="forgot-password-link" class="login-field__link">Forgot your password?</a>
+          </div>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            class="login-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="login-actions">
+          <button type="submit" class="btn-login-primary">Login</button>
+          <button type="button" id="btn-login-google" class="btn-login-google">
+            Login with Google
+          </button>
+        </div>
+      </form>
+
+      <p class="login-card__footer">
+        Don't have an account? <a href="#signup" id="signup-link">Sign up</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TELA 2: DASHBOARD — GESTOR DE FILMES
+       ===================================================================== -->
+  <div id="dashboard-screen" class="dashboard-screen hidden">
+    <header class="app-header">
+      <button type="button" id="header-brand-btn" class="header-brand" aria-label="HiMovie Início">
+        <img src="assets/logo.svg" alt="" class="header-brand__icon" />
+        <span class="header-brand__name">HiMovie</span>
+      </button>
+
+      <div class="header-right">
+        <button
+          type="button"
+          id="btn-toggle-offline"
+          class="btn-sim-offline"
+          title="Alternar simulação de erro / baixa conectividade"
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <line x1="12" y1="20" x2="12.01" y2="20" />
+          </svg>
+          <span>Simular Offline</span>
+        </button>
+
+        <div class="header-user">
+          <div class="header-user__info">
+            <span id="user-display-name" class="header-user__name">Eduarda</span>
+            <button type="button" id="btn-logout" class="btn-logout" aria-label="Sair da conta">
+              <span class="btn-logout__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+              </span>
+              <span class="btn-logout__text">Sair</span>
+            </button>
+          </div>
+          <img src="assets/avatar-eduarda.png" alt="Avatar de Eduarda" class="header-user__avatar" />
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="page-heading">
+        <h1 class="page-heading__title">Gestor de Filmes</h1>
+        <p class="page-heading__subtitle">Adicione, edite e remova filmes</p>
+      </div>
+
+      <section class="catalog-card" aria-label="Catálogo de Filmes">
+        <!-- Barra de ferramentas -->
+        <div class="toolbar">
+          <div class="toolbar__row">
+            <label class="search-box" for="search-input">
+              <span class="search-box__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="search-input"
+                class="search-box__input"
+                placeholder="Título do filme"
+                aria-label="Buscar por título do filme"
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="toolbar__actions">
+              <button
+                type="button"
+                id="btn-filters"
+                class="btn btn-secondary"
+                aria-expanded="false"
+                aria-controls="filter-popover"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg>
+                <span>Filtros</span>
+              </button>
+
+              <!-- Popover de Filtros -->
+              <div id="filter-popover" class="filter-popover hidden" role="region" aria-label="Opções de filtro">
+                <div class="filter-popover__section">Gênero</div>
+                <div id="filter-genres-list"></div>
+                <div class="filter-popover__section">Status</div>
+                <div id="filter-status-list">
+                  <label class="filter-popover__item">
+                    <input type="checkbox" class="checkbox-input" data-filter-status="Publicado" />
+                    <span class="status-badge">
+                      <span class="status-dot status-dot--publicado"></span>
+                      Publicado
+                    </span>
+                  </label>
+                  <label class="filter-popover__item">
+                    <input type="checkbox" class="checkbox-input" data-filter-status="Rascunho" />
+                    <span class="status-badge">
+                      <span class="status-dot status-dot--rascunho"></span>
+                      Rascunho
+                    </span>
+                  </label>
+                </div>
+                <div class="filter-popover__footer">
+                  <button type="button" id="btn-popover-clear" class="btn-clear-filters">Limpar</button>
+                  <button type="button" id="btn-popover-close" class="btn-ghost-dark" style="min-height: 28px; min-width: auto; padding: 2px 10px; font-size: 12px;">Fechar</button>
+                </div>
+              </div>
+
+              <button type="button" id="btn-open-add" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Adicionar Filme</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros ativos -->
+          <div id="active-filters-bar" class="active-filters-bar" aria-live="polite">
+            <span class="active-filters-bar__label">Filtros ativos:</span>
+            <span>Nenhum</span>
+          </div>
+        </div>
+
+        <!-- Tabela de Dados -->
+        <div class="table-container">
+          <table class="movies-table" aria-label="Tabela de filmes cadastrados">
+            <thead>
+              <tr>
+                <th>
+                  <button type="button" id="btn-sort-title" class="th-sort-btn" aria-label="Ordenar por título">
+                    <span id="sort-title-label">TÍTULO (A-Z)</span>
+                    <svg id="sort-title-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m7 15 5 5 5-5" />
+                      <path d="m7 9 5-5 5 5" />
+                    </svg>
+                  </button>
+                </th>
+                <th>GÊNERO</th>
+                <th>ANO DE LANÇAMENTO</th>
+                <th>DURAÇÃO</th>
+                <th>STATUS</th>
+                <th>AÇÕES</th>
+              </tr>
+            </thead>
+            <tbody id="movies-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Estado Vazio (Sem Cadastros / Sem Resultados) -->
+        <div id="empty-state" class="state-panel hidden" role="status">
+          <div class="state-panel__icon state-panel__icon--empty" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+            </svg>
+          </div>
+          <h2 class="state-panel__title">Nenhum filme encontrado</h2>
+          <p id="empty-state-desc" class="state-panel__desc">
+            Cadastre o primeiro filme clicando no botão "Adicionar Filme"
+          </p>
+        </div>
+
+        <!-- Estado Crítico / Baixa Conectividade -->
+        <div id="error-state" class="state-panel hidden" role="alert">
+          <div class="state-panel__icon state-panel__icon--error" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+            </svg>
+          </div>
+          <h2 class="state-panel__title">Algo deu errado</h2>
+          <p class="state-panel__desc">
+            Não foi possível carregar os dados. Verifique sua conexão e tente novamente.
+          </p>
+          <button type="button" id="btn-retry" class="btn btn-outline-light">
+            Tentar novamente
+          </button>
+        </div>
+
+        <!-- Rodapé / Paginação -->
+        <footer class="pagination-bar" aria-label="Paginação do catálogo">
+          <div class="pagination-info">
+            <span id="pagination-summary">0 de 0 filmes</span>
+            <select id="page-size-select" class="page-size-select" aria-label="Itens por página">
+              <option value="5">5/página</option>
+              <option value="10" selected>10/página</option>
+              <option value="20">20/página</option>
+            </select>
+          </div>
+
+          <div class="pagination-controls">
+            <nav id="pagination-pages" class="pagination-pages" aria-label="Navegação de páginas"></nav>
+            <div class="pagination-jumper">
+              <label for="page-jump-input">Ir para</label>
+              <input
+                type="number"
+                id="page-jump-input"
+                class="pagination-jumper__input"
+                min="1"
+                aria-label="Ir para página"
+              />
+            </div>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: ADICIONAR NOVO FILME (WIZARD 3 ETAPAS)
+       ===================================================================== -->
+  <div id="modal-add" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-add-title" class="modal-title">Adicionar novo filme</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-add" aria-label="Fechar modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Stepper 1/3 -> 2/3 -> 3/3 -->
+      <ol class="stepper" id="add-stepper" aria-label="Etapas do cadastro">
+        <li class="stepper-item is-active" data-step-indicator="1">
+          <div class="stepper-item__head">
+            <span class="stepper-item__circle">1</span>
+            <span class="stepper-item__label">Título</span>
+            <span class="stepper-item__line" aria-hidden="true"></span>
+          </div>
+          <span class="stepper-item__desc">Preencha os dados básicos</span>
+        </li>
+        <li class="stepper-item" data-step-indicator="2">
+          <div class="stepper-item__head">
+            <span class="stepper-item__circle">2</span>
+            <span class="stepper-item__label">Carregar Poster</span>
+            <span class="stepper-item__line" aria-hidden="true"></span>
+          </div>
+          <span class="stepper-item__desc">Submeta a imagem do poster oficial do filme</span>
+        </li>
+        <li class="stepper-item" data-step-indicator="3">
+          <div class="stepper-item__head">
+            <span class="stepper-item__circle">3</span>
+            <span class="stepper-item__label">Revisão</span>
+          </div>
+          <span class="stepper-item__desc">Revise as informações antes do envio</span>
+        </li>
+      </ol>
+
+      <form id="form-add-movie" novalidate>
+        <!-- ETAPA 1: Dados Básicos -->
+        <div id="add-step-1" class="add-step-panel" style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="form-group">
+            <label for="add-titulo" class="form-label">Título <span class="required">*</span></label>
+            <input type="text" id="add-titulo" class="form-control" placeholder="Ex: Cinderela" required />
+            <span id="err-add-titulo" class="form-error hidden"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="add-genero-search" class="form-label">Gênero <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-wrapper__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input type="text" id="add-genero-search" class="form-control form-control--with-icon" placeholder="Ex: Animação" autocomplete="off" />
+            </div>
+            <div id="add-genre-picker" class="genre-picker-list" role="listbox" aria-label="Selecionar gênero"></div>
+            <input type="hidden" id="add-genero" value="" />
+            <span id="err-add-genero" class="form-error hidden"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="add-ano" class="form-label">Ano de Lançamento <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-wrapper__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+                <input type="number" id="add-ano" class="form-control form-control--with-icon" placeholder="Ex: 2026" min="1888" max="2026" required />
+              </div>
+              <span class="form-helper">
+                <span class="form-helper__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                  </svg>
+                </span>
+                Ano máximo: Atual (2026)
+              </span>
+              <span id="err-add-ano" class="form-error hidden"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="add-duracao" class="form-label">Duração <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <span class="input-wrapper__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <input type="text" id="add-duracao" class="form-control form-control--with-icon" placeholder="Ex: 1h 45min" required />
+              </div>
+              <span class="form-helper">
+                <span class="form-helper__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                  </svg>
+                </span>
+                <span>Formato: HH:MIN <em>(Ex: 1h 45min)</em></span>
+              </span>
+              <span id="err-add-duracao" class="form-error hidden"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="add-sinopse" class="form-label">Sinopse <span class="required">*</span></label>
+            <div class="textarea-wrapper">
+              <textarea id="add-sinopse" class="form-control" maxlength="1000" placeholder="Escreva aqui a sinopse do filme"></textarea>
+              <span id="add-sinopse-count" class="char-counter">0/1000</span>
+            </div>
+            <span id="err-add-sinopse" class="form-error hidden"></span>
+          </div>
+        </div>
+
+        <!-- ETAPA 2: Carregar Poster -->
+        <div id="add-step-2" class="add-step-panel hidden">
+          <div class="form-group">
+            <label class="form-label">Pôster do Filme <span class="required">*</span></label>
+            <div id="add-poster-dropzone" class="poster-dropzone">
+              <img id="add-poster-preview" src="" alt="Pré-visualização do pôster" class="poster-dropzone__preview hidden" />
+              <div id="add-poster-placeholder-icon" aria-hidden="true" style="color: #e5e5e5;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
+                  <line x1="16" y1="5" x2="22" y2="5" />
+                  <line x1="19" y1="2" x2="19" y2="8" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                </svg>
+              </div>
+              <input type="file" id="add-poster-file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              <button type="button" id="btn-trigger-upload" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Faça Upload</span>
+              </button>
+              <div class="poster-dropzone__hint">
+                <p>Arraste o arquivo ou clique para enviar</p>
+                <p>PNG ou JPG até 5 MB (recomendado: 2:3 ou 1080×1620 px)</p>
+              </div>
+            </div>
+
+            <div class="poster-url-row">
+              <input type="url" id="add-poster-url" class="form-control" placeholder="Ou cole a URL da imagem de capa (opcional)" />
+            </div>
+            <span id="err-add-poster" class="form-error hidden"></span>
+          </div>
+        </div>
+
+        <!-- ETAPA 3: Revisão / Visão do Assinante -->
+        <div id="add-step-3" class="add-step-panel hidden">
+          <h3 style="font-family: var(--font-roboto); font-size: 28px; font-weight: 400; color: #fff; margin-bottom: 6px;">
+            Visão do Assinante:
+          </h3>
+          <p style="font-size: 14px; color: var(--color-text-secondary);">
+            Assim o título será exibido no catálogo para os assinantes. Defina o status dele agora mesmo 😉.
+          </p>
+
+          <div class="review-grid">
+            <article class="subscriber-card" aria-label="Prévia do card para assinantes">
+              <img id="review-poster" src="assets/poster-cinderela.png" alt="Capa do filme" class="subscriber-card__poster" />
+              <div class="subscriber-card__body">
+                <h4 id="review-title" class="subscriber-card__title">Título do Filme</h4>
+                <span id="review-genre" class="genre-pill genre-pill--sm">Animação</span>
+                <div class="subscriber-card__meta">
+                  <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <span id="review-year">2026</span>
+                  </span>
+                  <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span id="review-duration">1h 45min</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <div class="status-cards">
+              <p class="form-helper" style="margin-bottom: 2px;">
+                <span style="color: var(--color-text-secondary); display: inline-flex;" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                </span>
+                <span>Defina o status do filme <span style="color: #b91c1c;">*</span></span>
+              </p>
+
+              <button type="button" class="status-card is-selected" data-add-status="Publicado" aria-pressed="true">
+                <div class="status-card__head">
+                  <span class="status-card__icon status-card__icon--pub" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                      <path d="m9 13 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="status-card__title">Publicado</span>
+                </div>
+                <p class="status-card__desc">
+                  Com este status, o filme fica imediatamente disponível no catálogo para todos os assinantes
+                </p>
+              </button>
+
+              <button type="button" class="status-card" data-add-status="Rascunho" aria-pressed="false">
+                <div class="status-card__head">
+                  <span class="status-card__icon status-card__icon--draft" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="16" cy="16" r="6" />
+                      <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" />
+                      <path d="M16 14v2l1 1" />
+                    </svg>
+                  </span>
+                  <span class="status-card__title">Rascunho</span>
+                </div>
+                <p class="status-card__desc">
+                  Com este status, o filme fica visível apenas para a equipe administrativa. Indisponível para os usuários.
+                </p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-add-prev" class="btn btn-secondary hidden">Voltar</button>
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-add">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span>Cancelar</span>
+          </button>
+          <button type="button" id="btn-add-next" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+            <span id="btn-add-next-label">Próximo</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: EDITAR INFORMAÇÕES DO FILME
+       ===================================================================== -->
+  <div id="modal-edit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-edit-title" class="modal-title">Editar filme</h2>
+          <p class="modal-subtitle">Atualize as informações do filme selecionado. Clique na informação que você quer alterar.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-edit" aria-label="Fechar modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Card de resumo com edição rápida de capa -->
+      <div class="movie-summary-card">
+        <div class="movie-summary-card__poster-wrap">
+          <img id="edit-summary-poster" src="" alt="Pôster do filme" class="movie-summary-card__poster" />
+          <input type="file" id="edit-poster-file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+          <button
+            type="button"
+            id="btn-edit-poster"
+            class="movie-summary-card__edit-poster"
+            title="Alterar imagem do pôster"
+            aria-label="Alterar imagem do pôster"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+              <path d="m15 5 4 4" />
+            </svg>
+          </button>
+        </div>
+        <div class="movie-summary-card__info">
+          <h3 id="edit-summary-title" class="movie-summary-card__title"></h3>
+          <p id="edit-summary-status-text" class="movie-summary-card__meta"></p>
+          <p id="edit-summary-genre" class="movie-summary-card__meta"></p>
+          <p id="edit-summary-year" class="movie-summary-card__meta"></p>
+          <span id="edit-summary-badge" class="status-badge"></span>
+        </div>
+      </div>
+
+      <form id="form-edit-movie" style="display: flex; flex-direction: column; gap: 18px;" novalidate>
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-group">
+          <label for="edit-titulo" class="form-label">Título <span class="required">*</span></label>
+          <input type="text" id="edit-titulo" class="form-control" required />
+          <span id="err-edit-titulo" class="form-error hidden"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-genero" class="form-label">Gênero <span class="required">*</span></label>
+          <select id="edit-genero" class="form-control" required></select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-ano" class="form-label">Ano de Lançamento <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-wrapper__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </span>
+              <input type="number" id="edit-ano" class="form-control form-control--with-icon" min="1888" max="2026" required />
+            </div>
+            <span class="form-helper">
+              <span class="form-helper__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                </svg>
+              </span>
+              Ano máximo: Atual (2026)
+            </span>
+            <span id="err-edit-ano" class="form-error hidden"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-duracao" class="form-label">Duração <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-wrapper__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <input type="text" id="edit-duracao" class="form-control form-control--with-icon" required />
+            </div>
+            <span class="form-helper">
+              <span class="form-helper__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                </svg>
+              </span>
+              <span>Formato: HH:MIN <em>(Ex: 1h 45min)</em></span>
+            </span>
+            <span id="err-edit-duracao" class="form-error hidden"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-sinopse" class="form-label">Sinopse <span class="required">*</span></label>
+          <div class="textarea-wrapper">
+            <textarea id="edit-sinopse" class="form-control" maxlength="1000"></textarea>
+            <span id="edit-sinopse-count" class="char-counter">0/1000</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Status <span class="required">*</span></span>
+          <div class="status-toggle-group" role="radiogroup" aria-label="Status do filme">
+            <button type="button" class="status-toggle-btn" data-edit-status="Publicado" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#47b881" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                <path d="m9 13 2 2 4-4" />
+              </svg>
+              <span>Publicado</span>
+            </button>
+            <button type="button" class="status-toggle-btn" data-edit-status="Rascunho" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffad0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="16" cy="16" r="6" />
+                <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" />
+                <path d="M16 14v2l1 1" />
+              </svg>
+              <span>Rascunho</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="modal-edit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            <span>Cancelar</span>
+          </button>
+          <button type="submit" class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Salvar Alterações</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CONFIRMAR EXCLUSÃO
+       ===================================================================== -->
+  <div id="modal-delete" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title">
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-delete-title" class="modal-title" style="font-size: 20px; font-weight: 500;">CONFIRMAR EXCLUSÃO</h2>
+          <p class="modal-subtitle">Tem certeza que deseja excluir o filme:</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-delete" aria-label="Fechar modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="movie-summary-card">
+        <div class="movie-summary-card__poster-wrap">
+          <img id="delete-summary-poster" src="" alt="Pôster do filme" class="movie-summary-card__poster" />
+        </div>
+        <div class="movie-summary-card__info">
+          <h3 id="delete-summary-title" class="movie-summary-card__title"></h3>
+          <p id="delete-summary-status-text" class="movie-summary-card__meta"></p>
+          <p id="delete-summary-genre" class="movie-summary-card__meta"></p>
+          <p id="delete-summary-year" class="movie-summary-card__meta"></p>
+          <span id="delete-summary-badge" class="status-badge"></span>
+        </div>
+      </div>
+
+      <div class="delete-warning-box" role="alert">
+        <div class="delete-warning-box__icon" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+          </svg>
+        </div>
+        <div>
+          <p class="delete-warning-box__title">Esta ação é <strong>IRREVERSÍVEL</strong> e irá:</p>
+          <ul class="delete-warning-box__list">
+            <li><strong>Apagar</strong> todos os registros desse filme</li>
+            <li><strong>Apagar</strong> o histórico de acessos desse filme</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="delete-confirm-input" class="form-label">
+          Digite "EXCLUIR" e clique no botão "Deletar" para confirmar:
+        </label>
+        <input
+          type="text"
+          id="delete-confirm-input"
+          class="form-control"
+          placeholder="EXCLUIR"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="modal-footer" style="justify-content: center; margin-top: 22px;">
+        <button type="button" class="btn btn-ghost-dark" data-close-modal="modal-delete">Cancel</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger" disabled>Deletar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONTAINER DE NOTIFICAÇÕES (TOASTS)
+       ===================================================================== -->
+  <div id="toast-container" class="toast-container" role="region" aria-label="Notificações" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
